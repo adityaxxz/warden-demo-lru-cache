@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "lru-cache": "6.0.0"
+    "lru-cache": "11.5.4"
   },
   "devDependencies": {
     "@types/lru-cache": "5.1.1",
