@@ -1,8 +1,8 @@
-import LRU from "lru-cache";
+import { LRUCache } from "lru-cache";
 
 /** Webhook deliveries can arrive twice; remember the job IDs already seen. */
 export function createDeduper() {
-  const seen = new LRU<string, true>();
+  const seen = new LRUCache<string, true>({ max: 10_000 });
   return {
     isDuplicate(jobId: string): boolean {
       if (seen.has(jobId)) {
