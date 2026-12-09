@@ -1,4 +1,4 @@
-import type LRU from "lru-cache";
+import { LRUCache } from "lru-cache";
 
 export interface CacheStats {
   entries: number;
@@ -6,6 +6,6 @@ export interface CacheStats {
 }
 
 /** Numbers for the /metrics page. */
-export function describeCache(cache: LRU<string, unknown>): CacheStats {
-  return { entries: cache.length, capacity: cache.max };
+export function describeCache(cache: LRUCache<any, any>): CacheStats {
+  return { entries: cache.size, capacity: cache.max };
 }
