@@ -1,21 +1,22 @@
-import type LRU from "lru-cache";
+import { LRUCache } from "lru-cache";
+import type { LRUCache as LRU } from "lru-cache";
 
-type AnyCache = LRU<string, unknown>;
+type AnyCache = LRU<any, any>;
 
 /** Operator actions from the admin console. */
 export function flushAll(caches: AnyCache[]): void {
   for (const cache of caches) {
-    cache.reset();
+    cache.clear();
   }
 }
 
 export function evict(cache: AnyCache, key: string): void {
-  cache.del(key);
+  cache.delete(key);
 }
 
 /** Nightly job: drop expired entries so memory is returned. */
 export function maintenance(caches: AnyCache[]): void {
   for (const cache of caches) {
-    cache.prune();
+    cache.purgeStale();
   }
 }
