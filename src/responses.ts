@@ -1,4 +1,4 @@
-import LRU from "lru-cache";
+import { LRUCache as LRU } from "lru-cache";
 
 export interface CachedResponse {
   status: number;
@@ -8,8 +8,8 @@ export interface CachedResponse {
 /** HTTP response cache with a byte budget: the least recently used bodies are evicted first. */
 export function createResponseCache(maxBytes = 1_000_000) {
   const cache = new LRU<string, CachedResponse>({
-    max: maxBytes,
-    length: (response) => response.body.length,
+    maxSize: maxBytes,
+    sizeCalculation: (response) => response.body.length,
   });
   return {
     cache,
@@ -20,7 +20,7 @@ export function createResponseCache(maxBytes = 1_000_000) {
       return cache.get(url);
     },
     purge(): void {
-      cache.reset();
+      cache.clear();
     },
   };
 }
